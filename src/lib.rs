@@ -129,13 +129,19 @@ fn date_from_parts(year: &str, month: &str, day: &str) -> Option<NaiveDate> {
 /// - Anything else (a past date, or a bare date): today's first release.
 fn next_version(input: Option<&DateVerInput>, today: NaiveDate) -> CliResult<DateVer> {
     match input {
-        Some(DateVerInput { date, build: Some(n) }) if *date == today => Ok(DateVer {
+        Some(DateVerInput {
+            date,
+            build: Some(n),
+        }) if *date == today => Ok(DateVer {
             date: today,
             build: n
                 .checked_add(1)
                 .ok_or_else(|| format!("build number `{n}` is too large to increment"))?,
         }),
-        _ => Ok(DateVer { date: today, build: 0 }),
+        _ => Ok(DateVer {
+            date: today,
+            build: 0,
+        }),
     }
 }
 
@@ -220,35 +226,62 @@ mod tests {
     #[test]
     fn same_day_version_increments_build() {
         let today = date(2026, 12, 20);
-        let v = DateVerInput { date: today, build: Some(0) };
+        let v = DateVerInput {
+            date: today,
+            build: Some(0),
+        };
         assert_eq!(
             next_version(Some(&v), today).unwrap(),
-            DateVer { date: today, build: 1 }
+            DateVer {
+                date: today,
+                build: 1
+            }
         );
 
-        let v = DateVerInput { date: today, build: Some(41) };
+        let v = DateVerInput {
+            date: today,
+            build: Some(41),
+        };
         assert_eq!(
             next_version(Some(&v), today).unwrap(),
-            DateVer { date: today, build: 42 }
+            DateVer {
+                date: today,
+                build: 42
+            }
         );
     }
 
     #[test]
     fn old_date_resets_to_todays_zero() {
         let today = date(2026, 12, 20);
-        let v = DateVerInput { date: date(2026, 12, 19), build: Some(7) };
+        let v = DateVerInput {
+            date: date(2026, 12, 19),
+            build: Some(7),
+        };
         assert_eq!(
             next_version(Some(&v), today).unwrap(),
-            DateVer { date: today, build: 0 }
+            DateVer {
+                date: today,
+                build: 0
+            }
         );
     }
 
     #[test]
     fn bare_dates_normalize_to_todays_zero() {
         let today = date(2026, 12, 20);
-        let bare_today = DateVerInput { date: today, build: None };
-        let bare_past = DateVerInput { date: date(2026, 12, 19), build: None };
-        let expected = DateVer { date: today, build: 0 };
+        let bare_today = DateVerInput {
+            date: today,
+            build: None,
+        };
+        let bare_past = DateVerInput {
+            date: date(2026, 12, 19),
+            build: None,
+        };
+        let expected = DateVer {
+            date: today,
+            build: 0,
+        };
         assert_eq!(next_version(Some(&bare_today), today).unwrap(), expected);
         assert_eq!(next_version(Some(&bare_past), today).unwrap(), expected);
         assert_eq!(next_version(None, today).unwrap(), expected);
@@ -257,17 +290,26 @@ mod tests {
     #[test]
     fn build_overflow_errors() {
         let today = date(2026, 12, 20);
-        let v = DateVerInput { date: today, build: Some(u32::MAX) };
+        let v = DateVerInput {
+            date: today,
+            build: Some(u32::MAX),
+        };
         assert!(next_version(Some(&v), today).is_err());
     }
 
     #[test]
     fn renders_preferred_format() {
-        let v = DateVer { date: date(2026, 12, 20), build: 1 };
+        let v = DateVer {
+            date: date(2026, 12, 20),
+            build: 1,
+        };
         assert_eq!(v.render(), "2026.12.20.1");
         assert_eq!(v.iso(), "2026-12-20");
 
-        let v = DateVer { date: date(2027, 1, 5), build: 0 };
+        let v = DateVer {
+            date: date(2027, 1, 5),
+            build: 0,
+        };
         assert_eq!(v.render(), "2027.01.05.0");
     }
 }
