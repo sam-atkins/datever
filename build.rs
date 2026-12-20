@@ -26,14 +26,13 @@ fn find_datever(manifest: &str) -> Option<String> {
         let line = line.trim();
         if line.starts_with('[') {
             in_metadata = line == "[package.metadata]";
-        } else if in_metadata {
-            if let Some((key, value)) = line.split_once('=') {
-                if key.trim() == "datever" {
-                    // Strip any trailing comment, then the quotes.
-                    let value = value.split('#').next().unwrap_or(value).trim();
-                    return Some(value.trim_matches('"').to_string());
-                }
-            }
+        } else if in_metadata
+            && let Some((key, value)) = line.split_once('=')
+            && key.trim() == "datever"
+        {
+            // Strip any trailing comment, then the quotes.
+            let value = value.split('#').next().unwrap_or(value).trim();
+            return Some(value.trim_matches('"').to_string());
         }
     }
     None
