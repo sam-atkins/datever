@@ -1,6 +1,17 @@
 [package]
 name = "datever"
-version = "2026.12.20.0"
+version = "0.1.0"
 edition = "2024"
+description = "Compute the next DateVer (YYYY.MM.DD.N) version"
+
+# The app's own DateVer, including the day's build number, which the semver-only
+# `version` field above cannot express. Cargo ignores keys under
+# `package.metadata` without emitting "unused manifest key" warnings; build.rs
+# reads this to power `--version`.
+[package.metadata]
+datever = "2026.12.20.0"
 
 [dependencies]
+chrono = "0.4"
+clap = { version = "4", features = ["derive"] }
+serde_json = "1"
