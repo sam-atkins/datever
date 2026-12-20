@@ -28,6 +28,7 @@ Just recipes:
 | `just lint`            | `cargo clippy`                                     |
 | `just fmt`             | `cargo fmt`                                        |
 | `just tidy`            | lint + fmt + test — run before finishing a change   |
+| `just install`         | build in release mode and install to `$CARGO_HOME/bin` |
 | `just show-version`    | print the app's own DateVer                         |
 | `just dev [version]`   | run the CLI against a version                       |
 

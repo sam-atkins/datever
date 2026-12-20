@@ -9,10 +9,11 @@ a date, or nothing at all — `datever` prints the next one.
 
 ## Installation
 
-From a checkout of this repository:
+From a checkout of this repository — a release build, installed to
+`$CARGO_HOME/bin`:
 
 ```sh
-cargo install --path .
+cargo install --locked --path .   # or: just install
 ```
 
 Or run it in place via [just](https://github.com/casey/just):

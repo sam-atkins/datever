@@ -16,6 +16,10 @@ fmt:
 # Run code quality checks
 tidy: lint fmt test
 
+# Install the release binary to CARGO_HOME/bin
+install:
+    cargo install --locked --path .
+
 # Print the app's current DateVer version
 show-version:
     cargo run -- --version
