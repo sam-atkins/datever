@@ -1,3 +1,6 @@
+linux_target := "aarch64-unknown-linux-musl"
+devvm_bins_dir := env("DEVVM_BINS_DIR", env("HOME") / ".local/share/devvm-bins")
+
 default:
     @just --list
 
@@ -16,9 +19,15 @@ fmt:
 # Run code quality checks
 tidy: lint fmt test
 
-# Install the release binary to CARGO_HOME/bin
-install:
-    cargo install --locked --path .
+# Install the release binary
+install: install-linux
+    cargo install --path . --locked
+
+# Cross-build stgu for the arm64 devvm VMs and stage it for devvm_push_bins
+install-linux:
+    cargo zigbuild --release --locked --target {{linux_target}}
+    mkdir -p {{devvm_bins_dir}}
+    cp target/{{linux_target}}/release/datever {{devvm_bins_dir}}/
 
 # Print the app's current DateVer version
 show-version:
